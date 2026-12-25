@@ -100,11 +100,25 @@
   };
 
   const applySharedWish = () => {
-    if (sharedWish) message.textContent = sharedWish;
+    if (sharedWish && message.textContent !== sharedWish) {
+      message.textContent = sharedWish;
+    }
   };
 
   applyLabels();
   applySharedWish();
+
+  if (sharedWish) {
+    const wishObserver = new MutationObserver(() => {
+      applySharedWish();
+    });
+    wishObserver.observe(message, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  }
+
   document.addEventListener("postcard:languagechange", (event) => {
     currentLang = event.detail?.lang || getLang();
     applyLabels();
