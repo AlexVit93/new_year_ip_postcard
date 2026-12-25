@@ -1,0 +1,61 @@
+.christmas-decor-controls {
+  position: fixed; z-index: 80; left: 1rem; top: 1rem; display: flex; flex-wrap: wrap;
+  gap: .45rem; max-width: min(58vw, 460px); font-family: system-ui, sans-serif;
+}
+.christmas-decor-toggle {
+  border: 1px solid #fff9; border-radius: 999px; padding: .38rem .72rem;
+  color: #fff; background: #174c3ddd; box-shadow: 0 2px 9px #16352c33;
+  font-size: .72rem; cursor: pointer; backdrop-filter: blur(4px);
+}
+.christmas-decor-toggle[aria-pressed="false"] { color: #e8eee9; background: #4b6260aa; opacity: .7; }
+.christmas-garland-anchor { position: relative; }
+.christmas-garland {
+  position: absolute; z-index: 5; width: min(100%, 640px); height: auto;
+  left: 50%; top: -4.7rem; transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 3px 4px #243b3b44);
+}
+.christmas-garland svg { display: block; width: 100%; height: auto; overflow: visible; }
+.garland-wire { fill: none; stroke: #315a3e; stroke-width: 4; stroke-linecap: round; }
+.bulb-cap { stroke: #5a4432; stroke-width: 2; }
+.garland-bulb .bulb-glow { fill: currentColor; opacity: .22; filter: blur(4px); animation: garland-glow 1.8s ease-in-out infinite alternate; }
+.garland-bulb .bulb-core { fill: currentColor; animation: garland-glow 1.8s ease-in-out infinite alternate; }
+.bulb-0 { color: #ffcf5a; } .bulb-1 { color: #f66b63; animation-delay: .25s; }
+.bulb-2 { color: #77d8bd; animation-delay: .55s; } .bulb-3 { color: #9ebcff; animation-delay: .8s; }
+.bulb-4 { color: #f5a8d1; animation-delay: 1.1s; }
+@keyframes garland-glow { from { opacity: .55; } to { opacity: 1; } }
+
+.christmas-side-trees {
+  position: fixed; z-index: 3; inset: auto 0 8vh; height: min(42vh, 300px);
+  display: flex; justify-content: space-between; align-items: end; padding: 0 1.2vw;
+  pointer-events: none; transition: opacity .3s;
+}
+.decor-tree { width: clamp(72px, 11vw, 150px); height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px #25463b33); }
+.decor-tree-left { animation: tree-sway 5.2s ease-in-out infinite alternate; transform-origin: bottom center; }
+.decor-tree-right { animation: tree-sway 6s ease-in-out infinite alternate-reverse; transform-origin: bottom center; }
+@keyframes tree-sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+
+.christmas-trucks {
+  position: fixed; z-index: 6; left: 0; right: 0; bottom: 8vh; height: 90px;
+  pointer-events: none; overflow: hidden;
+}
+.christmas-truck { position: absolute; width: clamp(115px, 17vw, 220px); height: auto; bottom: 0; filter: drop-shadow(0 4px 3px #0003); }
+.truck-one { left: -240px; animation: truck-drive 24s linear infinite; }
+.truck-two { left: -260px; bottom: 3px; transform: scale(.72); animation: truck-drive 31s linear 11s infinite; opacity: .94; }
+@keyframes truck-drive { from { translate: 0 0; } to { translate: calc(100vw + 520px) 0; } }
+
+body.christmas-garland-off .christmas-garland,
+body.christmas-trees-off .christmas-side-trees,
+body.christmas-trucks-off .christmas-trucks { display: none; }
+
+@media (max-width: 700px) {
+  .christmas-decor-controls { left: .5rem; top: 3.5rem; max-width: 56vw; gap: .3rem; }
+  .christmas-decor-toggle { font-size: .62rem; padding: .32rem .55rem; }
+  .christmas-garland { top: -3.2rem; }
+  .christmas-side-trees { height: 23vh; padding: 0; opacity: .85; }
+  .decor-tree { width: 68px; }
+  .christmas-trucks { bottom: 10vh; height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garland-bulb .bulb-glow, .garland-bulb .bulb-core, .decor-tree, .christmas-truck { animation: none !important; }
+  .truck-one, .truck-two { left: auto; right: 4px; translate: 0 0; }
+}
